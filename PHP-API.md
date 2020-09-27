@@ -47,7 +47,6 @@ $contact->last_name = 'Last Name';
 $contact->save();
 ````
 
-
 ## Creating or Updating a new contact
 ````php
 
@@ -63,8 +62,8 @@ $data = [
    'last_name' => 'Doe',
    'email' => 'jhon@doe.com', // requied
    'status' => 'pending',
-   'tags' => [1,2,3],
-   'lists' => [4]
+   'tags' => [1,2,3], // tag ids as an array
+   'lists' => [4] // list ids as an array
 ];
 
 $contact = $contactApi->createOrUpdate($data);
@@ -75,4 +74,47 @@ if($contact->status == 'pending') {
 }
 
 ````
+
+## Accessing lists
+````php
+/*
+* List is a contact segment.
+*/
+
+$listApi = FluentCrmApi('lists');
+
+// Get all the lists
+$allLists = $listApi->all(); // array of all the lists and each list is an object
+
+// get a single list
+$list = $listApi->find(1); // finding the list id 1
+
+// accessing a list
+$listId = $list->id;
+$listTitle = $list->title;
+$listSlug = $list->slug;
+
+````
+
+## Accessing Tags
+````php
+/*
+* Tag is a contact segment. You can easily access those
+*/
+
+$tagApi = FluentCrmApi('tags');
+
+// Get all the tags
+$allTags = $tagApi->all(); // array of all the lists and each list is an object
+
+// get a single tag
+$tag = $tagApi->find(1); // finding the list id 1
+
+// accessing a tag
+$tagId = $tag->id;
+$tagTitle = $tag->title;
+$tagSlug = $tag->slug;
+
+````
+
 
