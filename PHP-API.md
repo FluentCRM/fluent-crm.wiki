@@ -48,3 +48,31 @@ $contact->save();
 ````
 
 
+## Creating or Updating a new contact
+````php
+
+$contactApi = FluentCrmApi('contacts');
+
+/*
+* Update/Insert a contact
+* You can create or update a contact in a single call
+*/
+
+$data = [
+   'first_name' => 'Jhon',
+   'last_name' => 'Doe',
+   'email' => 'jhon@doe.com', // requied
+   'status' => 'pending',
+   'tags' => [1,2,3],
+   'lists' => [4]
+];
+
+$contact = $contactApi->createOrUpdate($data);
+
+// send a double opt-in email if the status is pending
+if($contact->status == 'pending') {
+    $contact->sendDoubleOptinEmail();
+}
+
+````
+
