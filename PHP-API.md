@@ -40,11 +40,36 @@ $contact->lists; // Lists array that are assigned to the contact
 ## Updating Contact Properies
 ````php
 /*
-* Accessing contact properties
+* Updating contact properties
 */
 $contact->first_name = 'New First Name';
 $contact->last_name = 'Last Name';
 $contact->save();
+
+/*
+* Adding tags to a contact
+*/
+$tagIds = [1,2,3];
+$contact->attachTags($tagIds);
+
+/*
+* Adding Lists to a contact
+*/
+$listIds = [2,3];
+$contact->attachLists($listIds);
+
+/*
+* Removing tags from a contact
+*/
+$tagIds = [1,2,3];
+$contact->detachTags($tagIds);
+
+/*
+* Adding Lists to a contact
+*/
+$listIds = [2,3];
+$contact->detachLists($listIds);
+
 ````
 
 ## Creating or Updating a new contact
