@@ -32,6 +32,27 @@ do_action('fluentcrm_subscriber_status_to_subscribed', $contact, $oldStatus);
 // contact status change to unsubscribed
 do_action('fluentcrm_subscriber_status_to_unsubscribed', $contact, $oldStatus);
 
+````
 
+### Example Usage
+
+````php
+<?php
+
+// Do something after contact is added
+add_action('fluentcrm_contact_created', function ($contact) {
+    // do your stuff here
+}, 10, 1);
+
+// Do something after a contact get updated
+add_action('fluentcrm_contact_updated', function ($contact) {
+    // do your stuff here
+}, 10, 1);
+
+
+// Do something after a contact status changed to subscribed
+add_action('fluentcrm_subscriber_status_to_subscribed', function ($contact, $oldStatus) {
+    // do your stuff here
+}, 10, 2);
 
 ````
