@@ -173,3 +173,13 @@ FluentCRM has the following PHP api functions so you can easily add/modify conta
 
 ````
 
+## Check if a contact is in any provided tags
+````php
+    $contactApi = FluentCrmApi('contacts');
+    // get current logged in contact
+    $contact = $contactApi->getCurrentContact();
+     
+    $targetTagIds = [1,2,3];
+    $isInTags = ($contact && $contact->hasAnyTagId($targetTagIds));
+
+````
