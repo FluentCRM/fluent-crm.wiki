@@ -161,14 +161,14 @@ FluentCRM has the following PHP api functions so you can easily add/modify conta
 
     // Get contacts by tag ids
     $tagIds = [1,2];
-    $tagOneTwoContacts = $contactApi->filterByTags($tagIds)->get();
+    $tagOneTwoContacts = $contactApi->getInstance()->filterByTags($tagIds)->get();
 
     // Get contacts by list ids
     $listIds = [1,2];
-    $ListOneTwoContacts = $contactApi->filterByLists($listIds)->get();
+    $ListOneTwoContacts = $contactApi->getInstance()->filterByLists($listIds)->get();
 
     // search contacts
-    $searchResult = $contactApi->searchBy('search_string')->get();
+    $searchResult = $contactApi->getInstance()->searchBy('search_string')->get();
     
 
 ````
