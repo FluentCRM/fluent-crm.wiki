@@ -15,7 +15,7 @@ FluentCRM has the following PHP api functions so you can easily add/modify conta
     * Find a contact by user_id
     * You can find a contact by user_id
     */
-    $contact = $contactApi->getContact($userId);
+    $contact = $contactApi-> getContactByUserRef($userId);
 
     /*
     * get current logged in user's contact profile
