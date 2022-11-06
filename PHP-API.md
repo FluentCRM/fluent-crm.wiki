@@ -52,13 +52,18 @@ FluentCRM has the following PHP api functions so you can easily add/modify conta
     * Adding tags to a contact
     */
     $tagIds = [1,2,3];
-    $contact->attachTags($tagIds);
+    if($contact) {
+       $contact->attachTags($tagIds);
+    }
+  
 
     /*
     * Adding Lists to a contact
     */
     $listIds = [2,3];
-    $contact->attachLists($listIds);
+    if($contact) {
+       $contact->attachLists($listIds);
+    }
 
     /*
     * Removing tags from a contact
