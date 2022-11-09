@@ -150,6 +150,18 @@ FluentCRM has the following PHP api functions so you can easily add/modify conta
     $tagTitle = $tag->title;
     $tagSlug = $tag->slug;
 
+    // Create tags as bulk
+    // If tag already exist with with same title then it will be updated
+    // This will return the array of Tag model
+    $tags = FluentCrmApi('tags')->importBulk([
+            [
+                'title' => 'Your Tag 1'
+            ],
+            [
+                'title' => 'Your Tag 2'
+            ]
+        ]);
+
 ````
 
 
