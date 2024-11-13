@@ -10,7 +10,7 @@ add_filter('fluentcrm_disable_email_open_tracking', '__return_true');
 
 ```php
 
-add_filter('fluentcrm_track_click', '__return_false');
+add_filter('fluent_crm/track_click', '__return_false');
 
 ```
 
